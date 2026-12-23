@@ -89,7 +89,7 @@ completa y vuelve a **Marcar zona** ajustando bien al área del texto. También 
 el OCR sobre una captura fija:
 
 ```bash
-python main.py --test-imagen mi_captura.png
+python main.py --test-imagen evaluacion/ejemplo.png
 ```
 
 **Va lento**
