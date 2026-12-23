@@ -1,62 +1,76 @@
-<p align="center"><a href="slides/tortillas_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación: El precio de la tortilla en México"></a></p>
+<p align="center"><a href="slides/tortillas_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación: el precio de la tortilla en México"></a></p>
 
-# 🌽 El precio de la tortilla en México
+# El precio de la tortilla en México
 
-**294,096 registros del SNIIM (2007–2025): el kilo sube 168% y un Random Forest predice el precio con R² de 0.962** · Brandon Uriel García Sánchez
+**Análisis de 294,096 precios oficiales (2007–2025) y evaluación honesta de qué tan bien se puede pronosticar el precio del kilo** · Brandon Uriel García Sánchez
 
-[![Presentación](https://img.shields.io/badge/Presentación-PDF_·_10_slides-ff2e3a?style=flat-square)](slides/tortillas_deck.pdf) [![Portafolio](https://img.shields.io/badge/Portafolio-CatoXP-f2ede3?style=flat-square&logo=github&logoColor=0a0a0b)](https://github.com/CatoXP/portfolio-data-science) ![Python](https://img.shields.io/badge/Python-17171a?style=flat-square&logo=python&logoColor=ff2e3a) ![pandas](https://img.shields.io/badge/pandas-17171a?style=flat-square&logo=pandas&logoColor=ff2e3a) ![scikit-learn](https://img.shields.io/badge/scikit--learn-17171a?style=flat-square&logo=scikitlearn&logoColor=ff2e3a) ![Plotly](https://img.shields.io/badge/Plotly-17171a?style=flat-square&logo=plotly&logoColor=ff2e3a)
+[![Presentación](https://img.shields.io/badge/Presentación-PDF-ff2e3a?style=flat-square)](slides/tortillas_deck.pdf) [![Portafolio](https://img.shields.io/badge/Portafolio-CatoXP-f2ede3?style=flat-square&logo=github&logoColor=0a0a0b)](https://github.com/CatoXP/portfolio-data-science) ![Python](https://img.shields.io/badge/Python-17171a?style=flat-square&logo=python&logoColor=ff2e3a) ![pandas](https://img.shields.io/badge/pandas-17171a?style=flat-square&logo=pandas&logoColor=ff2e3a) ![scikit-learn](https://img.shields.io/badge/scikit--learn-17171a?style=flat-square&logo=scikitlearn&logoColor=ff2e3a) ![LightGBM](https://img.shields.io/badge/LightGBM-17171a?style=flat-square) ![Plotly](https://img.shields.io/badge/Plotly-17171a?style=flat-square&logo=plotly&logoColor=ff2e3a)
 
 ## En resumen
-- El precio promedio del kilo pasó de **$7.40 (2007)** a **$19.80 (2025)**: **+168%**.
-- **La paradoja retail:** las grandes cadenas venden más barato (mediana **$10.23/kg**) que las tortillerías de barrio
-  (**$14.00/kg**).
-- **Random Forest** (R² **0.962**, error medio **$0.65/kg**) supera a la regresión lineal (R² 0.828, $1.51/kg): el
-  precio depende de interacciones entre año, estado y tipo de tienda.
 
-## 1. La pregunta
-¿Cuánto ha subido la tortilla, dónde está más cara y qué tan bien se puede predecir su precio?
+- El kilo pasó de **$7.40 (2007)** a **$19.80 (2025)**: **+168%**.
+- Las cadenas comerciales venden más barato (mediana de **$10.23**) que las tortillerías de barrio (**$14.00**).
+- Para pronosticar, **usar el último precio conocido le gana al machine learning**: error de **$0.24 por kilo a tres meses**, contra $0.37 de LightGBM.
 
-## 2. Los datos
-`tortilla_prices.csv` — Sistema Nacional de Información e Integración de Mercados (SNIIM): **300,486 registros**
-diarios con estado, ciudad, fecha, tipo de tienda y precio por kilogramo. Tras la limpieza quedan **294,096**.
+## 1. Los datos
 
-## 3. Metodología
-1. **Limpieza:** espacios de no-ruptura (`\xa0`) en estados y ciudades, precios no numéricos, construcción de la fecha y
-   orden cronológico.
-2. **EDA:** evolución mensual del precio, comparación de distribuciones por tipo de tienda y estados más caros en 2025.
-3. **Modelos:** regresión lineal vs Random Forest (50 árboles, profundidad 15) con año, mes, tipo de tienda y estado
-   (*one-hot*), 80/20 train/test.
+`tortilla_prices.csv`, del Sistema Nacional de Información e Integración de Mercados (SNIIM): 300,486 registros con estado, ciudad, fecha, tipo de
+tienda y precio. Tras la limpieza quedan 294,096.
 
-## 4. Resultados
+## 2. Exploración
 
-![Evolución del precio](slides/img/tor_evolucion.png)
+![Evolución del precio](slides/img/to2_evol.png)
 
-![Tipo de tienda](slides/img/tor_tiendas.png)
+![Precio por tipo de tienda](slides/img/to2_tipo.png)
 
-![Estados más caros](slides/img/tor_estados.png)
+![Estados más caros en 2025](slides/img/tor_estados.png)
 
-| Modelo | R² | MAE (MXN/kg) | RMSE (MXN/kg) |
+## 3. Primer modelo: rellenar huecos
+
+Random Forest con año, mes, estado y tipo de tienda, y un 20% de los registros al azar como prueba.
+
+| Modelo | R² | Error medio por kilo |
+|---|---|---|
+| Regresión lineal | 0.828 | $1.51 |
+| Random Forest | 0.962 | $0.65 |
+
+El resultado parece excelente, pero para casi cualquier día de prueba el modelo ya conocía el precio de esa misma semana. Sirve para estimar un dato
+faltante, no para anticipar el futuro.
+
+## 4. Segunda evaluación: pronosticar
+
+Al entrenar con datos hasta 2022 y probar con 2024 y 2025, el mismo Random Forest baja a **R² de 0.657 y un error de $2.56**. Los árboles no
+extrapolan: repiten el último nivel de precios que vieron.
+
+Se armó entonces una serie semanal por ciudad y tipo de tienda y se compararon tres formas de pronosticar, sobre los mismos casos de 2024 y 2025:
+
+| Plazo | Último precio conocido | Tendencia del último año | LightGBM |
 |---|---|---|---|
-| Regresión lineal | 0.8276 | 1.51 | 2.03 |
-| **Random Forest** | **0.9623** | **0.65** | **0.95** |
+| 4 semanas | **$0.11** | $0.15 | $0.16 |
+| 13 semanas | **$0.24** | $0.34 | $0.37 |
+| 26 semanas | **$0.38** | $0.56 | $0.68 |
+| 52 semanas | **$0.58** | $0.99 | $1.16 |
 
-![Modelos](slides/img/tor_modelos.png)
+![Error a tres meses](slides/img/to2_err.png)
 
-El año (inflación) y el tipo de tienda explican la mayor parte del precio; la geografía ajusta el resto.
-
-![Importancia](slides/img/tor_importancia.png)
+LightGBM aprendió del alza rápida de 2021 y 2022 y siguió esperando aumentos cuando el precio ya se había estabilizado.
 
 ## 5. Lo que aprendí
-- Limpiar codificaciones y fechas es la mitad del trabajo.
-- Comparar distribuciones, no solo promedios.
-- Un modelo no lineal captura interacciones que la regresión ignora.
-- Medir el error en unidades del negocio (pesos por kilo).
 
-## 6. Cómo reproducirlo
+- La forma de separar los datos define qué pregunta contesta la métrica.
+- Todo modelo se compara contra la alternativa más simple antes de confiar en él.
+- Reportar que la regla simple gana es más útil que publicar un R² alto que no se sostiene.
+
+## 6. Límites y siguientes pasos
+
+El último precio no anticipa alzas repentinas. Para eso harían falta los costos del maíz, el gas y la electricidad, que no están en estos datos.
+
+## 7. Cómo reproducirlo
+
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn plotly
+pip install pandas numpy scikit-learn lightgbm matplotlib seaborn plotly jupyter
 jupyter notebook Analisis_Tortillas.ipynb
 ```
 
 ---
-<sub>Parte de mi [portafolio de ciencia de datos](https://github.com/CatoXP/portfolio-data-science) · [LinkedIn](https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/) · [GitHub](https://github.com/CatoXP)</sub>
+<sub>Parte de mi [portafolio de ciencia de datos](https://github.com/CatoXP/portfolio-data-science) · [LinkedIn](https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/)</sub>
