@@ -1,17 +1,18 @@
-# 🏦 Home Credit Default Risk — Competencia GCI World 2026 · Matsuo-Iwasawa Lab, UTokyo
+<p align="center"><a href="slides/home_credit_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación de Home Credit Default Risk"></a></p>
 
-**Participación en la competencia de ML de GCI World 2026** · ROC-AUC **0.77434** en el leaderboard público · Brandon Uriel Garcia Sanchez
+# Home Credit Default Risk
 
-[![GitHub](https://img.shields.io/badge/GitHub-CatoXP-181717?logo=github)](https://github.com/CatoXP)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Brandon%20Uriel%20Garcia%20Sanchez-0A66C2?logo=linkedin)](https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![Models](https://img.shields.io/badge/Models-LightGBM%20%7C%20XGBoost%20%7C%20CatBoost-success)
+**Ensamble de cuatro modelos para estimar el riesgo de impago, desarrollado en la competencia de GCI World 2026 (Matsuo-Iwasawa Lab, UTokyo)** · Brandon Uriel García Sánchez
+
+[![Presentación](https://img.shields.io/badge/Presentación-PDF-ff2e3a?style=flat-square)](slides/home_credit_deck.pdf) [![Portafolio](https://img.shields.io/badge/Portafolio-CatoXP-f2ede3?style=flat-square&logo=github&logoColor=0a0a0b)](https://github.com/CatoXP/portfolio-data-science) ![Python](https://img.shields.io/badge/Python-17171a?style=flat-square&logo=python&logoColor=ff2e3a) ![LightGBM](https://img.shields.io/badge/LightGBM-17171a?style=flat-square) ![XGBoost](https://img.shields.io/badge/XGBoost-17171a?style=flat-square) ![CatBoost](https://img.shields.io/badge/CatBoost-17171a?style=flat-square)
+
+## En resumen
+
+- **AUC de 0.774** en el leaderboard público y **0.770** en validación cruzada: resultados consistentes, sin señales de sobreajuste.
+- Las mejoras más grandes vinieron de entender los datos: despejar el **plazo y la tasa** de cada crédito y reconocer **solicitudes de la misma persona**.
+- Se documentan también las ideas que **no** funcionaron, con su efecto medido.
 
 ![Leaderboard](images/leaderboard.png)
-
-📑 **Presentación del proyecto:** [slides/home_credit_deck.pdf](slides/home_credit_deck.pdf)
-
-<p align="center"><a href="slides/home_credit_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación del proyecto (10 slides)"></a></p>
 
 ## Índice
 1. [¿Por qué existe este proyecto?](#1-por-qué-existe-este-proyecto)
@@ -220,7 +221,7 @@ El notebook genera `output/submission.csv`. Funciona en local y en Google Colab 
 home-credit-default-risk-gci-utokyo/
 ├── home_credit_solution.ipynb   notebook completo con outputs (EDA → features → modelos → ensamble → envío)
 ├── images/                      gráficas, capturas de código y leaderboard
-├── slides/                     presentación del proyecto (PDF, 10 slides) y vista previa
+├── slides/                     presentación del proyecto (PDF y PowerPoint) y vista previa
 ├── requirements.txt
 └── README.md
 ```

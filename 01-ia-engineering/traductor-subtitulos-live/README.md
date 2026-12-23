@@ -1,21 +1,16 @@
-# Traductor de subtítulos en vivo (inglés → español)
+<p align="center"><a href="slides/traductor_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación del traductor de subtítulos en vivo"></a></p>
 
-Lee por OCR la franja de subtítulos que se ve en **tu** pantalla —por ejemplo la
-transmisión de Discord de alguien más—, la traduce **sin conexión** y la muestra en un
-overlay flotante encima del video.
+# Traductor de subtítulos en vivo
 
-- 100% local: no sube nada a internet, no necesita API keys, no cuesta nada.
-- Sin atajos de teclado globales: todo se maneja con botones, para no estorbar a Discord,
-  al navegador ni a ningún juego.
-- ~230 ms desde que aparece el subtítulo hasta que se ve traducido (medido en Ryzen 5 5600G).
+**Aplicación de escritorio que lee subtítulos en inglés de la pantalla, los traduce sin conexión y los muestra en español sobre el video** · Brandon Uriel García Sánchez
 
----
+[![Presentación](https://img.shields.io/badge/Presentación-PDF-ff2e3a?style=flat-square)](slides/traductor_deck.pdf) [![Portafolio](https://img.shields.io/badge/Portafolio-CatoXP-f2ede3?style=flat-square&logo=github&logoColor=0a0a0b)](https://github.com/CatoXP/portfolio-data-science) ![Python](https://img.shields.io/badge/Python-17171a?style=flat-square&logo=python&logoColor=ff2e3a) ![ONNX](https://img.shields.io/badge/ONNX-17171a?style=flat-square) ![RapidOCR](https://img.shields.io/badge/RapidOCR-17171a?style=flat-square) ![Argos Translate](https://img.shields.io/badge/Argos_Translate-17171a?style=flat-square)
 
-## 📑 Presentación
+## En resumen
 
-<p align="center"><a href="slides/traductor_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación del proyecto (9 slides)"></a></p>
-
-**[Ver presentación en PDF](slides/traductor_deck.pdf)** · [Descargar PowerPoint](slides/traductor_deck.pptx) · 9 slides. Gráficas en [`slides/img/`](slides/img), todas con la identidad visual de mi [portafolio](https://github.com/CatoXP).
+- **226 ms** por línea nueva en una CPU de escritorio (Ryzen 5 5600G), sin tarjeta gráfica.
+- **Lectura 11 veces más rápida** tras diagnosticar el reescalado de la librería de OCR: de 2,768 a 252 ms por imagen, con el mismo texto.
+- **Todo es local:** no usa internet, cuentas ni servicios de paga, y no guarda lo que aparece en pantalla.
 
 ## Instalación (una sola vez)
 

@@ -1,136 +1,87 @@
-# Credit Scoring Prediction — Give Me Some Credit
+<p align="center"><a href="slides/credit_scoring_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación del proyecto de credit scoring"></a></p>
 
-**Autor:** Brandon Uriel García Sánchez — Científico de Datos para Negocios · Finanzas / IA
+# Credit Scoring
 
-**Dataset / Competencia:** [Kaggle - Give Me Some Credit](https://www.kaggle.com/competitions/GiveMeSomeCredit)
+**Modelo de riesgo crediticio que estima la probabilidad de incumplimiento a dos años, con validación cruzada, probabilidades calibradas y explicación por cliente** · Brandon Uriel García Sánchez
 
-## Por qué este proyecto
+[![Presentación](https://img.shields.io/badge/Presentación-PDF-ff2e3a?style=flat-square)](slides/credit_scoring_deck.pdf) [![Portafolio](https://img.shields.io/badge/Portafolio-CatoXP-f2ede3?style=flat-square&logo=github&logoColor=0a0a0b)](https://github.com/CatoXP/portfolio-data-science) ![Python](https://img.shields.io/badge/Python-17171a?style=flat-square&logo=python&logoColor=ff2e3a) ![LightGBM](https://img.shields.io/badge/LightGBM-17171a?style=flat-square) ![scikit-learn](https://img.shields.io/badge/scikit--learn-17171a?style=flat-square&logo=scikitlearn&logoColor=ff2e3a) ![SHAP](https://img.shields.io/badge/SHAP-17171a?style=flat-square)
 
-Este es un proyecto de portafolio que resuelve un problema real de la industria financiera: *credit scoring*,
-es decir, predecir la probabilidad de que un solicitante de crédito caiga en incumplimiento de pago grave
-(90+ días de atraso) en los próximos 2 años. No es un dataset de juguete — es el tipo de modelo que un banco
-real usa para decidir si otorga o no un préstamo.
+## En resumen
 
-El objetivo no fue solo entrenar un modelo, sino recorrer un pipeline completo de ciencia de datos con el
-mismo rigor que se esperaría en un entorno bancario real: entender el negocio, diagnosticar problemas de
-calidad de datos con evidencia (no suposiciones), tomar decisiones de limpieza justificadas, comparar modelos
-con el criterio de negocio correcto (no solo accuracy), y explicar el modelo final de forma que sea
-defendible ante un regulador.
+- **AUC de 0.870** en 30,000 clientes de prueba, contra 0.861 de la primera versión (IC 95% de la mejora: 0.006 a 0.012).
+- Con la misma capacidad de detección (75%), el modelo **evita 345 rechazos de buenos clientes**.
+- Las probabilidades quedaron **calibradas**: el error de Brier bajó de 0.144 a 0.049, así que un riesgo estimado de 20% corresponde a cerca de 20 incumplimientos por cada 100 clientes.
 
-## Problema de negocio
+## 1. El problema
 
-Los bancos deciden quién puede acceder a financiamiento y en qué condiciones — una decisión que puede definir
-el éxito o fracaso de un solicitante y del propio banco. Los algoritmos de *credit scoring* estiman la
-probabilidad de default de un solicitante para apoyar esa decisión de forma sistemática y justificable.
+Un banco pierde dinero cuando aprueba a quien no paga y pierde clientes cuando rechaza a quien sí pagaría. El modelo ordena a los
+solicitantes por su probabilidad de atrasarse 90 días o más en los próximos dos años; el banco decide dónde poner el corte.
 
-## Dataset
+## 2. Los datos
 
-- `cs-training.csv` — set de entrenamiento (150,000 filas), incluye la variable objetivo `SeriousDlqin2yrs`.
-- `cs-test.csv` — set de prueba oficial de Kaggle, sin la variable objetivo (no usado en este proyecto; se
-  hizo un split propio de `cs-training.csv` para entrenar y evaluar).
-- `Data Dictionary.xls` — diccionario de variables original.
+[Give Me Some Credit](https://www.kaggle.com/competitions/GiveMeSomeCredit) (Kaggle): 150,000 clientes, de los cuales incumple el 6.68%.
+Con ese desbalance la exactitud no sirve como métrica principal: un modelo que aprueba a todos acertaría 93%.
 
-Variable objetivo: `SeriousDlqin2yrs` — indica si la persona experimentó al menos un episodio de atraso de
-pago de 90 días o más en los próximos 2 años (1 = sí, 0 = no).
+| Problema encontrado | Evidencia | Tratamiento |
+|---|---|---|
+| Razón de deuda imposible | 28,877 filas con `DebtRatio` > 10; el 92.7% no tiene ingreso | Cuando falta el ingreso, la columna guarda el **monto** de la deuda. Se unificó en una variable en dinero |
+| Códigos 96 y 98 en atrasos | 269 filas; no son conteos reales | Se tratan como faltantes y se conserva una bandera |
+| Ingreso faltante | ~20% de los clientes | Bandera propia; el modelo maneja el faltante sin inventar un valor |
+| Edad igual a 0 | 1 fila | Se elimina |
 
-## Metodología
+## 3. Metodología
 
-### 1. Análisis Exploratorio de Datos (EDA)
+1. **Separación** 80/20 estratificada antes de calcular cualquier estadística.
+2. **Línea base:** regresión logística y Random Forest, con los datos imputados y escalados.
+3. **Variables nuevas:** diez fórmulas por cliente (deuda mensual, ingreso libre, atrasos ponderados por gravedad, uso por número de
+   líneas, entre otras). Ninguna usa información de otros clientes ni la etiqueta.
+4. **Modelo:** LightGBM con **restricciones monótonas**: más atrasos o más uso de la línea nunca bajan el riesgo estimado.
+5. **Validación cruzada** de 5 particiones dentro de entrenamiento para elegir variables, hiperparámetros (Optuna) y umbral. El
+   conjunto de prueba se usa una sola vez, al final.
 
-Diagnóstico completo de calidad de datos, verificado con evidencia en cada paso (no supuestos):
+## 4. Resultados
 
-- **Target desbalanceado:** 93.32% no cayó en default, 6.68% sí — esto descarta *accuracy* como métrica y
-  define el uso de AUC-ROC y precision/recall desde el inicio.
-- **`MonthlyIncome`:** ~20% de datos faltantes.
-- **`DebtRatio`:** ~19.25% de las filas (28,877) con valores mayores a 10 (hasta 329,664). El 92.7% de esas
-  filas coincide con `MonthlyIncome` faltante — un patrón sistemático ligado al ingreso, no errores
-  aleatorios. Confirmado con correlación de Spearman (0.02): esta variable no aporta señal real en su
-  estado corrupto.
-- **`RevolvingUtilizationOfUnsecuredLines`:** solo 371 filas (0.25%) superan un valor de 2 — outlier aislado
-  real. Con Spearman, esta variable sí tiene relación real con el target (0.24) — los outliers tapaban la
-  señal con la correlación de Pearson (-0.00).
-- **Columnas de días de atraso:** las tres comparten el mismo valor máximo (98 en 264 filas, 96 en 5 filas) —
-  un código centinela, no conteos reales. Además están casi perfectamente correlacionadas entre sí
-  (0.98-0.99).
-- **`age = 0`** en 1 fila: error de captura aislado.
+| Modelo | AUC validación cruzada | AUC prueba | Brier | Precisión | Recall | F1 | Falsas alarmas |
+|---|---|---|---|---|---|---|---|
+| Regresión logística (primera versión) | 0.855 | 0.861 | 0.144 | 0.22 | 0.75 | 0.34 | 5,335 |
+| **LightGBM, corte con recall de 75%** | **0.866** | **0.870** | **0.049** | 0.23 | 0.76 | 0.36 | **4,990** |
+| **LightGBM, corte con mejor F1** | **0.866** | **0.870** | **0.049** | **0.42** | 0.48 | **0.45** | 1,353 |
 
-### 2. Preprocesamiento y Feature Engineering
+LightGBM gana en las cinco particiones. Los dos cortes son el mismo modelo usado con criterios distintos: el primero prioriza no dejar
+pasar incumplimientos; el segundo, no rechazar buenos clientes. El Random Forest de la primera versión obtuvo un AUC de 0.838.
 
-- Split train/test (80/20, estratificado) **antes** de cualquier imputación o cálculo de estadísticas, para
-  evitar fuga de datos (data leakage).
-- Correcciones sin dependencia de datos (aplicadas antes del split): eliminación de la fila con `age = 0`,
-  decodificación de códigos centinela (96/98) en las columnas de atraso, preservando la información en una
-  bandera (`tiene_codigo_especial`).
-- Imputación con mediana (ajustada solo con `train`) para `MonthlyIncome`, `NumberOfDependents` y las
-  columnas de días de atraso.
-- Capado de outliers: `RevolvingUtilizationOfUnsecuredLines` con percentil 99 de train (1.10);
-  `DebtRatio` con límite fijo de dominio (3), ya que el percentil de train seguía corrupto por el mismo
-  problema sistemático ligado al ingreso faltante.
+![Precisión contra detección](slides/img/cs_pr.png)
 
-### 3. Modelado
+![Calibración](slides/img/cs_cal.png)
 
-Se compararon dos modelos:
+### Explicabilidad
 
-| Modelo | AUC-ROC | Accuracy | Precision (default) | Recall (default) |
-|---|---|---|---|---|
-| Regresión Logística | **0.861** | 0.81 | 0.22 | **0.75** |
-| Random Forest | 0.838 | 0.93 | 0.53 | 0.16 |
+Con SHAP, el uso de la línea de crédito y el historial de atrasos son las variables con más peso. El notebook incluye la explicación de un
+cliente individual, que es lo que se necesita para justificar una decisión ante el solicitante o el regulador.
 
-**Se eligió Regresión Logística** como modelo final: aunque Random Forest tiene mayor accuracy, su recall en
-la clase de default es mucho más bajo — se le escapa el 84% de los casos reales de default. Para un banco,
-no detectar a alguien que sí va a caer en default (falso negativo) es más costoso que negarle el crédito a
-alguien que sí hubiera pagado (falso positivo). La regresión logística también es más interpretable, un
-requisito práctico en un contexto financiero regulado.
+![Importancia de variables](slides/img/cs_imp.png)
 
-### 4. Explicabilidad (SHAP)
+## 5. Límites
 
-El análisis de SHAP confirmó, de forma independiente, los hallazgos del EDA:
+- Los datos son públicos y de una sola época; falta validar con clientes de un periodo posterior.
+- El costo real de cada error no se conoce, así que los cortes son propuestas.
+- El modelo usa la edad. Antes de aplicarlo habría que medir si trata de forma distinta a los clientes por ese motivo.
+- Como referencia, el primer lugar de la competencia obtuvo 0.8696, pero sobre otro conjunto de prueba, así que los números no son comparables de forma directa.
 
-- `RevolvingUtilizationOfUnsecuredLines` es la variable más influyente del modelo — consistente con su
-  correlación de Spearman de 0.24.
-- `DebtRatio` tiene un impacto mínimo — consistente con estar mayormente corrupta por el problema del
-  ingreso faltante.
-- Las variables de historial de atraso dominan el resto de la importancia, siguiendo un patrón ordinal
-  (a mayor gravedad del atraso, mayor impacto en el riesgo).
-
-## Comparación con el leaderboard de Kaggle
-
-Como referencia orientativa (no una equivalencia exacta, ya que el AUC de este proyecto se calculó sobre un
-test set propio y no sobre el test set oculto oficial de Kaggle): el primer lugar del leaderboard oficial de
-esta competencia logró un AUC de 0.8696 con un ensamble complejo de varios modelos (925 participantes). Este
-proyecto, con una sola regresión logística sin ensambles, logró un AUC de 0.861 — un resultado competitivo
-para un modelo tan simple e interpretable.
-
-## Limitaciones y siguientes pasos
-
-- El modelo se entrenó con una sola partición train/test, sin validación cruzada.
-- No se ajustó el umbral de decisión (0.5 por default) ni se probaron modelos más avanzados (XGBoost,
-  ajuste de hiperparámetros) — el siguiente paso lógico para mejorar el recall sin sacrificar tanta
-  precisión.
-- `DebtRatio` sigue teniendo un problema de fondo sin resolver del todo más allá del capado; podría
-  reconstruirse mejor con acceso a los datos originales de ingreso.
-
-## Estructura del repositorio
-
-```
-├── Credit_Scoring_predicting.ipynb   # Notebook completo: EDA, preprocesamiento, modelado, evaluación, SHAP
-├── cs-training.csv                   # Dataset de entrenamiento
-├── cs-test.csv                       # Dataset de prueba oficial de Kaggle
-├── sampleEntry.csv                   # Formato de entrega de Kaggle
-├── Data Dictionary.xls               # Diccionario de variables
-├── slides/                           # Resumen ejecutivo del proyecto en formato de presentación
-└── README.md                         # Este archivo
-```
-
-## Cómo correr el proyecto
+## 6. Cómo reproducirlo
 
 ```bash
-pip install pandas matplotlib seaborn numpy scikit-learn shap
+pip install pandas numpy matplotlib seaborn scikit-learn lightgbm shap jupyter
 jupyter notebook Credit_Scoring_predicting.ipynb
 ```
 
-## 📑 Presentación
+```
+├── Credit_Scoring_predicting.ipynb   análisis, limpieza, modelos, umbral y explicabilidad
+├── cs-training.csv                   datos de entrenamiento
+├── cs-test.csv · sampleEntry.csv     archivos de Kaggle, sin etiqueta (no se usan)
+├── Data Dictionary.xls               diccionario de variables
+└── slides/                           presentación en PDF y PowerPoint
+```
 
-<p align="center"><a href="slides/credit_scoring_deck.pdf"><img src="slides/preview.png" width="100%" alt="Presentación del proyecto (11 slides)"></a></p>
-
-**[Ver presentación en PDF](slides/credit_scoring_deck.pdf)** · [Descargar PowerPoint](slides/credit_scoring_deck.pptx) · 11 slides, pensadas para comunicar los hallazgos a una audiencia no técnica (riesgo crediticio o dirección). Gráficas en [`slides/img/`](slides/img), todas con la identidad visual de mi [portafolio](https://github.com/CatoXP).
+---
+<sub>Parte de mi [portafolio de ciencia de datos](https://github.com/CatoXP/portfolio-data-science) · [LinkedIn](https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/)</sub>
