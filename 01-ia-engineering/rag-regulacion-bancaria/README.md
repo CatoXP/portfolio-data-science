@@ -94,7 +94,8 @@ El detalle por pregunta y la explicación de cada experimento están en
 
 La [demo](https://catoxp.github.io/portafolio-datascience-arcade/asistente/) lleva la etapa de búsqueda al navegador, sin servidor: usa
 `multilingual-e5-small` cuantizado para traer 12 candidatos y el mismo cross-encoder, también
-cuantizado, para reordenarlos. No incluye la redacción con el modelo de lenguaje.
+cuantizado, para reordenarlos. No incluye la redacción con el modelo de lenguaje. Siempre devuelve tres
+artículos: a diferencia de la versión local, no avisa cuando la ley no contiene la respuesta.
 
 | Versión del navegador | Recall@5 | MRR |
 |---|---|---|
