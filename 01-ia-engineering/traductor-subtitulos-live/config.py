@@ -20,11 +20,11 @@ CONFIG_POR_DEFECTO = {
     "hilos_ocr": None,
     # Descarta detecciones dudosas del OCR.
     "umbral_confianza": 0.5,
-    # Si la linea nueva se parece mas que esto a la anterior, es la misma
-    # linea que sigue en pantalla: no se vuelve a traducir.
-    "umbral_similitud": 0.90,
-    # Lineas de historial visibles en el overlay.
-    "lineas_visibles": 2,
+    # Muestra tambien el subtitulo original debajo de la traduccion.
+    "ver_ingles": False,
+    # Segundos que la ultima traduccion sigue visible cuando el subtitulo
+    # original ya desaparecio.
+    "segundos_visible": 3.0,
     "overlay": {
         "x": None,
         "y": None,

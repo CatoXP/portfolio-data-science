@@ -58,6 +58,7 @@ class Aplicacion:
         # Rectangulo del overlay en pantalla, publicado por el hilo de Tk para
         # que el hilo trabajador pueda taparlo antes de pasar el frame al OCR.
         self._rect_overlay: tuple[int, int, int, int] | None = None
+        self._tapando = False
         self._arrastre = {"x": 0, "y": 0}
 
         self.raiz = tk.Tk()
@@ -116,6 +117,12 @@ class Aplicacion:
             self.fuentes, ancho=ANCHO_CONTROL,
         )
         self.btn_ver.pack(pady=(8, 0))
+
+        self.btn_ingles = Boton(
+            contenido, self._texto_ingles(), self.alternar_ingles,
+            self.fuentes, ancho=ANCHO_CONTROL,
+        )
+        self.btn_ingles.pack(pady=(8, 0))
 
         self._linea(contenido, pady=(18, 14))
 
@@ -211,6 +218,14 @@ class Aplicacion:
             "Ocultar subtítulos" if visible else "Mostrar subtítulos"
         )
 
+    def _texto_ingles(self) -> str:
+        return "Quitar el inglés" if self.cfg["ver_ingles"] else "Ver también en inglés"
+
+    def alternar_ingles(self) -> None:
+        self.cfg["ver_ingles"] = not self.cfg["ver_ingles"]
+        self.btn_ingles.configurar_texto(self._texto_ingles())
+        self.overlay.aplicar_estilo()
+
     def marcar_zona(self) -> None:
         estaba_activo = self.activo.is_set()
         self.activo.clear()
@@ -261,14 +276,20 @@ class Aplicacion:
         )
         try:
             from ocr import LectorSubtitulos
+            from seguimiento import DetectorCambio, Seguimiento
             from traductor import TraductorOffline
 
             lector = LectorSubtitulos(
                 umbral_confianza=self.cfg["umbral_confianza"],
-                umbral_similitud=self.cfg["umbral_similitud"],
                 hilos=self.cfg.get("hilos_ocr"),
             )
             traductor = TraductorOffline()
+            seguimiento, cambio = Seguimiento(), DetectorCambio()
+        except ImportError as exc:
+            self.cola.put(
+                ("error", f"Falta instalar {exc.name}. Corre: pip install -r requirements.txt")
+            )
+            return
         except Exception as exc:  # noqa: BLE001
             self.cola.put(("error", f"No se pudieron cargar los modelos: {exc}"))
             return
@@ -283,7 +304,8 @@ class Aplicacion:
             if self.reconfigurar.is_set():
                 capturador.cerrar()
                 capturador = Capturador(self.cfg["region"])
-                lector.reiniciar()
+                seguimiento.reiniciar()
+                cambio.olvidar()
                 self.reconfigurar.clear()
 
             if not self.activo.is_set():
@@ -311,15 +333,43 @@ class Aplicacion:
             else:
                 self._aviso_negro_dado = False
                 self._tapar_overlay(frame)
-                texto = lector.leer(frame)
-                if texto:
-                    self.cola.put(("linea", traductor.traducir(texto)))
+                if not cambio.sigue_igual(frame):
+                    lectura = lector.leer(frame)
+                    cambio.recordar(frame, lector.cajas)
+                    self._publicar(seguimiento.procesar(lectura), traductor)
 
             restante = periodo - (time.perf_counter() - inicio)
             if restante > 0:
                 time.sleep(restante)
 
         capturador.cerrar()
+
+    def _avisar_si_tapa(self) -> None:
+        """La barra encima de la zona recorta el subtitulo y se lee mal."""
+        tapa = False
+        if self._rect_overlay and self.activo.is_set():
+            x, y, ancho, alto = self._rect_overlay
+            r = self.cfg["region"]
+            tapa = (
+                x < r["left"] + r["width"] and r["left"] < x + ancho
+                and y < r["top"] + r["height"] and r["top"] < y + alto
+            )
+        if tapa != self._tapando:
+            self._tapando = tapa
+            if self.activo.is_set():
+                self.etq_detalle.config(
+                    text="La barra tapa los subtítulos. Arrástrala a otro lado."
+                    if tapa else "Leyendo la zona marcada."
+                )
+
+    def _publicar(self, evento, traductor) -> None:
+        """Traduce lo que haga falta y avisa a la ventana."""
+        if evento is None:
+            return
+        tipo, ingles = evento
+        espanol = traductor.traducir(ingles) if ingles else ""
+        # Sin traduccion es un sonido o musica: no hay dialogo que mostrar.
+        self.cola.put((tipo if espanol else "fin", (espanol, ingles)))
 
     def _tapar_overlay(self, frame) -> None:
         """Pinta de negro la parte del frame ocupada por nuestro propio overlay.
@@ -347,11 +397,18 @@ class Aplicacion:
         self._rect_overlay = (
             self.overlay.rect_en_pantalla() if self.overlay.visible else None
         )
+        self._avisar_si_tapa()
         try:
             while True:
                 tipo, dato = self.cola.get_nowait()
-                if tipo == "linea":
-                    self.overlay.agregar_linea(dato)
+                if not self.activo.is_set() and tipo in ("nueva", "corrige", "fin"):
+                    continue  # se pauso mientras se traducia
+                if tipo == "nueva":
+                    self.overlay.agregar_linea(*dato)
+                elif tipo == "corrige":
+                    self.overlay.corregir_linea(*dato)
+                elif tipo == "fin":
+                    self.overlay.terminar_linea()
                 elif tipo == "estado":
                     etiqueta, tono, detalle = dato
                     self._estado(etiqueta, tono, detalle)
@@ -421,7 +478,6 @@ def modo_test_imagen(cfg: dict, ruta: str) -> int:
 
     lector = LectorSubtitulos(
         umbral_confianza=cfg["umbral_confianza"],
-        umbral_similitud=cfg["umbral_similitud"],
         hilos=cfg.get("hilos_ocr"),
     )
     texto = lector.leer(frame)

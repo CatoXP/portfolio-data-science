@@ -1,0 +1,614 @@
+{
+ "ajuste": [
+  {
+   "tipo": "normal",
+   "en": "I didn't expect to find you here.",
+   "es": [
+    "No esperaba encontrarte aquí."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "We need to leave before sunrise.",
+   "es": [
+    "Tenemos que irnos antes del amanecer.",
+    "Debemos irnos antes del amanecer."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "If you open that door, everything changes.",
+   "es": [
+    "Si abres esa puerta, todo cambia."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "She said the map was hidden under the floor.",
+   "es": [
+    "Dijo que el mapa estaba escondido bajo el piso.",
+    "Ella dijo que el mapa estaba escondido debajo del piso."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "My brother never came back from the mountains.",
+   "es": [
+    "Mi hermano nunca regresó de las montañas."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "Are you sure this is the right train?",
+   "es": [
+    "¿Estás seguro de que este es el tren correcto?"
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "Nobody has seen the captain since last night.",
+   "es": [
+    "Nadie ha visto al capitán desde anoche."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "I promised your mother I would keep you safe.",
+   "es": [
+    "Le prometí a tu mamá que te mantendría a salvo.",
+    "Le prometí a tu madre que te mantendría a salvo."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "If the storm gets any worse,\nwe'll have to turn the ship around.",
+   "es": [
+    "Si la tormenta empeora, tendremos que dar la vuelta al barco.",
+    "Si la tormenta empeora, tendremos que dar vuelta al barco."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "I spent ten years looking for the man\nwho burned down our village.",
+   "es": [
+    "Pasé diez años buscando al hombre que quemó nuestra aldea.",
+    "Pasé diez años buscando al hombre que incendió nuestro pueblo."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "They told us the war was over,\nbut nobody told the soldiers.",
+   "es": [
+    "Nos dijeron que la guerra había terminado, pero nadie les avisó a los soldados.",
+    "Nos dijeron que la guerra había terminado, pero nadie se lo dijo a los soldados."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "You can stay here tonight,\nbut tomorrow you're on your own.",
+   "es": [
+    "Puedes quedarte aquí esta noche, pero mañana estás por tu cuenta."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "The doctor says he'll wake up soon.\nWe just have to wait.",
+   "es": [
+    "El doctor dice que despertará pronto. Solo tenemos que esperar.",
+    "El médico dice que despertará pronto. Solo hay que esperar."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "I know what you did last summer\nand I haven't told anyone.",
+   "es": [
+    "Sé lo que hiciste el verano pasado y no se lo he dicho a nadie.",
+    "Sé lo que hiciste el verano pasado y no le he dicho a nadie."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "GET AWAY FROM THE WINDOW!",
+   "es": [
+    "¡Aléjate de la ventana!"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "WHERE DID YOU PUT THE KEYS?",
+   "es": [
+    "¿Dónde pusiste las llaves?"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "I TOLD YOU NOT TO TRUST HIM.",
+   "es": [
+    "Te dije que no confiaras en él."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "THE BRIDGE IS GOING TO COLLAPSE.\nEVERYBODY RUN!",
+   "es": [
+    "El puente se va a derrumbar. ¡Corran todos!",
+    "El puente va a colapsar. ¡Todos corran!"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "WE HAVE FIVE MINUTES\nBEFORE THEY FIND US.",
+   "es": [
+    "Tenemos cinco minutos antes de que nos encuentren."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "HE'S NOT COMING BACK, IS HE?",
+   "es": [
+    "Él no va a volver, ¿verdad?",
+    "No va a regresar, ¿verdad?"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "THIS IS THE LAST TIME I HELP YOU.",
+   "es": [
+    "Esta es la última vez que te ayudo."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "-Did you lock the car?\n-I thought you did.",
+   "es": [
+    "-¿Cerraste el auto? -Pensé que tú lo habías hecho.",
+    "-¿Cerraste el coche? -Creí que tú lo habías cerrado."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "- Who's there?\n- It's me, open up.",
+   "es": [
+    "-¿Quién está ahí? -Soy yo, abre.",
+    "-¿Quién es? -Soy yo, abre."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "-How much does it cost?\n-More than you have.",
+   "es": [
+    "-¿Cuánto cuesta? -Más de lo que tienes."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "- Are you hungry?\n- I could eat a horse.",
+   "es": [
+    "-¿Tienes hambre? -Me comería un caballo.",
+    "-¿Tienes hambre? -Podría comerme un caballo."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "-Is he dead?\n-No, he's just sleeping.",
+   "es": [
+    "-¿Está muerto? -No, solo está durmiendo."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "[door creaks]\nHello? Is anybody home?",
+   "es": [
+    "¿Hola? ¿Hay alguien en casa?"
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "MARCUS: We're running out of time.",
+   "es": [
+    "Marcus: Se nos acaba el tiempo.",
+    "Marcus: Se nos está acabando el tiempo."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "(sighs) I should have stayed home.",
+   "es": [
+    "Debí quedarme en casa.",
+    "Debería haberme quedado en casa."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "[thunder rumbling]",
+   "es": [
+    ""
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "WOMAN: Please, help my son!",
+   "es": [
+    "Mujer: ¡Por favor, ayude a mi hijo!",
+    "Mujer: ¡Por favor, ayuden a mi hijo!"
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "♪ dramatic music playing ♪",
+   "es": [
+    ""
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "You gotta be kidding me.",
+   "es": [
+    "Tienes que estar bromeando.",
+    "Debes estar bromeando."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "I'm gonna grab a coffee. You want one?",
+   "es": [
+    "Voy por un café. ¿Quieres uno?",
+    "Voy a ir por un café. ¿Quieres uno?"
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "Hang on, I'll be right back.",
+   "es": [
+    "Espera, ahorita vuelvo.",
+    "Espera, ya vuelvo."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "He really messed up this time.",
+   "es": [
+    "Esta vez sí la regó.",
+    "Esta vez de verdad metió la pata."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "Come on, we don't have all day!",
+   "es": [
+    "¡Vamos, no tenemos todo el día!"
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "What the hell is going on?",
+   "es": [
+    "¿Qué demonios está pasando?"
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "That was a close call.",
+   "es": [
+    "Eso estuvo cerca.",
+    "Estuvo cerca."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "I can't make it tonight, sorry.",
+   "es": [
+    "No puedo ir esta noche, lo siento.",
+    "No podré ir hoy en la noche, perdón."
+   ]
+  }
+ ],
+ "prueba": [
+  {
+   "tipo": "normal",
+   "en": "I have been waiting for this day for years.",
+   "es": [
+    "He esperado este día durante años.",
+    "Llevo años esperando este día."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "The old man refuses to sell his house.",
+   "es": [
+    "El anciano se niega a vender su casa.",
+    "El viejo se niega a vender su casa."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "There is something wrong with the engine.",
+   "es": [
+    "Hay algo mal con el motor.",
+    "Algo anda mal con el motor."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "He used to be the best pilot in the country.",
+   "es": [
+    "Era el mejor piloto del país.",
+    "Solía ser el mejor piloto del país."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "You should have told me the truth.",
+   "es": [
+    "Debiste decirme la verdad.",
+    "Deberías haberme dicho la verdad."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "Can I ask you something personal?",
+   "es": [
+    "¿Puedo preguntarte algo personal?"
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "The police found his jacket near the river.",
+   "es": [
+    "La policía encontró su chaqueta cerca del río.",
+    "La policía encontró su chamarra cerca del río."
+   ]
+  },
+  {
+   "tipo": "normal",
+   "en": "Not everyone gets a second chance.",
+   "es": [
+    "No todos tienen una segunda oportunidad."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "When I was a kid, my father\ntaught me how to fish in this lake.",
+   "es": [
+    "Cuando era niño, mi padre me enseñó a pescar en este lago.",
+    "Cuando era niño, mi papá me enseñó a pescar en este lago."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "The people of this town don't talk\nabout what happened that night.",
+   "es": [
+    "La gente de este pueblo no habla de lo que pasó esa noche.",
+    "La gente de este pueblo no habla sobre lo que sucedió esa noche."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "I thought I could fix everything,\nbut I only made it worse.",
+   "es": [
+    "Pensé que podía arreglarlo todo, pero solo lo empeoré.",
+    "Creí que podía arreglar todo, pero solo lo empeoré."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "If you see him before I do,\ntell him I'm sorry.",
+   "es": [
+    "Si lo ves antes que yo, dile que lo siento."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "We found the boat.\nThere was nobody on board.",
+   "es": [
+    "Encontramos el bote. No había nadie a bordo.",
+    "Encontramos el barco. No había nadie a bordo."
+   ]
+  },
+  {
+   "tipo": "dos",
+   "en": "You're the only person\nwho has ever believed in me.",
+   "es": [
+    "Eres la única persona que ha creído en mí.",
+    "Eres la única persona que alguna vez ha creído en mí."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "PUT THE GUN DOWN, NOW!",
+   "es": [
+    "¡Baja el arma, ahora!"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "WHO TOLD YOU ABOUT THE MONEY?",
+   "es": [
+    "¿Quién te habló del dinero?",
+    "¿Quién te dijo lo del dinero?"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "I NEVER WANTED ANY OF THIS.",
+   "es": [
+    "Nunca quise nada de esto."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "THE SHIP IS SINKING.\nGET TO THE BOATS!",
+   "es": [
+    "El barco se hunde. ¡Vayan a los botes!",
+    "El barco se está hundiendo. ¡A los botes!"
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "SOMEBODY IS FOLLOWING US.\nDON'T LOOK BACK.",
+   "es": [
+    "Alguien nos sigue. No mires atrás.",
+    "Alguien nos está siguiendo. No miren atrás."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "YOU WERE RIGHT ABOUT HER.",
+   "es": [
+    "Tenías razón sobre ella.",
+    "Tenías razón acerca de ella."
+   ]
+  },
+  {
+   "tipo": "mayus",
+   "en": "HOW LONG HAVE YOU KNOWN?",
+   "es": [
+    "¿Desde cuándo lo sabes?",
+    "¿Hace cuánto que lo sabes?"
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "-Where are we going?\n-Somewhere safe.",
+   "es": [
+    "-¿A dónde vamos? -A un lugar seguro."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "- Do you trust me?\n- I don't even know you.",
+   "es": [
+    "-¿Confías en mí? -Ni siquiera te conozco."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "-You're late again.\n-Traffic was terrible.",
+   "es": [
+    "-Llegas tarde otra vez. -El tráfico estaba terrible.",
+    "-Otra vez llegas tarde. -El tráfico estaba horrible."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "- Can you fix it?\n- Give me ten minutes.",
+   "es": [
+    "-¿Puedes arreglarlo? -Dame diez minutos."
+   ]
+  },
+  {
+   "tipo": "dialogo",
+   "en": "-What did she say?\n-Nothing important.",
+   "es": [
+    "-¿Qué dijo? -Nada importante.",
+    "-¿Qué dijo ella? -Nada importante."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "[phone ringing]\nDon't answer it.",
+   "es": [
+    "No contestes."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "DETECTIVE: Tell me what you saw.",
+   "es": [
+    "Detective: Dime qué viste.",
+    "Detective: Dígame qué vio.",
+    "Detective: Dime lo que viste."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "(laughs) You haven't changed at all.",
+   "es": [
+    "No has cambiado nada."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "[crowd cheering]",
+   "es": [
+    ""
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "SARAH: I can't do this alone.",
+   "es": [
+    "Sarah: No puedo hacer esto sola."
+   ]
+  },
+  {
+   "tipo": "etiqueta",
+   "en": "♪ soft piano music ♪",
+   "es": [
+    ""
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "I'm kinda busy right now.",
+   "es": [
+    "Estoy un poco ocupado ahorita.",
+    "Estoy algo ocupado ahora."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "We gotta get outta here.",
+   "es": [
+    "Tenemos que salir de aquí."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "Knock it off, you two!",
+   "es": [
+    "¡Ya basta, ustedes dos!",
+    "¡Ya párenle, ustedes dos!"
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "I owe you one.",
+   "es": [
+    "Te debo una."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "She's way out of your league.",
+   "es": [
+    "Ella está fuera de tu alcance.",
+    "Está fuera de tu alcance."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "Cut it out, that's not funny.",
+   "es": [
+    "Ya basta, no es gracioso.",
+    "Basta, eso no es gracioso."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "Long story short, we lost.",
+   "es": [
+    "En resumen, perdimos.",
+    "Para no hacer el cuento largo, perdimos."
+   ]
+  },
+  {
+   "tipo": "coloquial",
+   "en": "Take it easy, nobody got hurt.",
+   "es": [
+    "Tranquilo, nadie salió lastimado.",
+    "Cálmate, nadie salió herido."
+   ]
+  }
+ ]
+}

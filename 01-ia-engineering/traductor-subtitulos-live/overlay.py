@@ -27,6 +27,8 @@ class Overlay:
         self._arrastre = {"x": 0, "y": 0}
         self._previa = ""
         self._actual = ""
+        self._ingles = ""
+        self._borrado = None  # temporizador que limpia la ultima linea
 
         self.win = tk.Toplevel(master)
         self.win.overrideredirect(True)
@@ -54,6 +56,14 @@ class Overlay:
             justify="center",
             wraplength=ancho - 52,
         )
+        self.etq_ingles = tk.Label(
+            self.marco,
+            text="",
+            bg=PAL["ov_fondo"],
+            fg=PAL["ov_tenue"],
+            justify="center",
+            wraplength=ancho - 52,
+        )
         self.etq_previa.pack(fill="x")
         self.etq_actual.pack(fill="x", pady=(3, 0))
 
@@ -69,6 +79,7 @@ class Overlay:
         # La linea previa va mas chica: contraste tipografico, no otra caja.
         self.etq_previa.config(font=(self.fuentes.sans, max(8, int(tam * 0.72))))
         self.etq_actual.config(font=(self.fuentes.sans, tam, "bold"))
+        self.etq_ingles.config(font=(self.fuentes.sans, max(8, int(tam * 0.68)), "italic"))
 
     # ---------------------------------------------------------------- posicion
     def _colocar(self, ancho: int, x, y) -> None:
@@ -96,7 +107,9 @@ class Overlay:
             y = self.win.winfo_y() + evento.y - self._arrastre["y"]
             self.win.geometry(f"+{x}+{y}")
 
-        for widget in (self.win, self.marco, self.etq_previa, self.etq_actual):
+        for widget in (
+            self.win, self.marco, self.etq_previa, self.etq_actual, self.etq_ingles
+        ):
             widget.bind("<Button-1>", iniciar)
             widget.bind("<B1-Motion>", mover)
             widget.bind("<Enter>", lambda _e: self.win.config(cursor="fleur"))
@@ -116,16 +129,36 @@ class Overlay:
     # ----------------------------------------------------------------- contenido
     def mostrar_texto(self, texto: str) -> None:
         """Sustituye todo el contenido (mensajes de estado)."""
-        self._previa, self._actual = "", texto
+        self._cancelar_borrado()
+        self._previa, self._actual, self._ingles = "", texto, ""
         self._repintar()
 
-    def agregar_linea(self, texto: str) -> None:
-        self._previa, self._actual = self._actual, texto
+    def agregar_linea(self, texto: str, ingles: str = "") -> None:
+        self._cancelar_borrado()
+        self._previa, self._actual, self._ingles = self._actual, texto, ingles
         self._repintar()
+
+    def corregir_linea(self, texto: str, ingles: str = "") -> None:
+        """Reemplaza la linea actual: es el mismo subtitulo, mejor leido."""
+        self._cancelar_borrado()
+        self._actual, self._ingles = texto, ingles
+        self._repintar()
+
+    def terminar_linea(self) -> None:
+        """El subtitulo ya no esta en pantalla: da tiempo de leer y limpia."""
+        self._cancelar_borrado()
+        ms = int(float(self.cfg.get("segundos_visible", 3.0)) * 1000)
+        self._borrado = self.win.after(ms, self.limpiar)
 
     def limpiar(self) -> None:
-        self._previa, self._actual = "", ""
+        self._cancelar_borrado()
+        self._previa, self._actual, self._ingles = "", "", ""
         self._repintar()
+
+    def _cancelar_borrado(self) -> None:
+        if self._borrado is not None:
+            self.win.after_cancel(self._borrado)
+            self._borrado = None
 
     def _repintar(self) -> None:
         self.etq_previa.config(text=self._previa)
@@ -136,11 +169,22 @@ class Overlay:
                 self.etq_previa.pack(fill="x", before=self.etq_actual)
         else:
             self.etq_previa.pack_forget()
+        self.etq_ingles.config(text=self._ingles)
+        if self._ingles and self.cfg.get("ver_ingles"):
+            if not self.etq_ingles.winfo_ismapped():
+                self.etq_ingles.pack(fill="x", pady=(5, 0))
+        else:
+            self.etq_ingles.pack_forget()
 
         self.win.update_idletasks()
         ancho = int(self.cfg["overlay"]["ancho"])
         x, y = self.posicion_actual()
-        self.win.geometry(f"{ancho}x{self.win.winfo_reqheight()}+{x}+{y}")
+        alto_antes, alto = self.win.winfo_height(), self.win.winfo_reqheight()
+        # En la mitad baja de la pantalla crece hacia arriba: si creciera hacia
+        # abajo taparia los subtitulos que tiene que leer.
+        if alto_antes > 1 and y + alto_antes / 2 > self.win.winfo_screenheight() / 2:
+            y = max(0, y + alto_antes - alto)
+        self.win.geometry(f"{ancho}x{alto}+{x}+{y}")
 
     # ---------------------------------------------------------------- visibilidad
     @property
@@ -161,7 +205,7 @@ class Overlay:
         ov = self.cfg["overlay"]
         self.win.attributes("-alpha", float(ov["alpha"]))
         ancho = int(ov["ancho"])
-        for etq in (self.etq_previa, self.etq_actual):
+        for etq in (self.etq_previa, self.etq_actual, self.etq_ingles):
             etq.config(wraplength=ancho - 52)
         self._aplicar_fuentes()
         self._repintar()
