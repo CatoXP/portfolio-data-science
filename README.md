@@ -8,7 +8,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Brandon_Uriel_García_Sánchez-ff2e3a?style=flat-square&logo=linkedin&logoColor=0a0a0b)](https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/)
 [![Arcade](https://img.shields.io/badge/Portafolio_web-arcade-f2ede3?style=flat-square&logo=githubpages&logoColor=0a0a0b)](https://catoxp.github.io/portafolio-datascience-arcade/)
 
-Estudiante de Ciencias de Datos para Negocios (UNRC) y becario de Desarrollo y Automatización en HSBC GSC. Me enfoco en **machine learning e IA**: aprendo construyendo.
+Científico de datos con enfoque en **machine learning e ingeniería de IA**, becario de Desarrollo y Automatización en HSBC GSC y estudiante de la Licenciatura en Ciencias de Datos para Negocios (UNRC).
 Cada proyecto tiene su carpeta con código o notebook, README propio y, en la mayoría, una **presentación** con la misma identidad visual.
 
 ## 01 · IA Engineering
