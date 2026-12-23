@@ -20,6 +20,8 @@ respuesta, lo dice en lugar de inventar.
 Todo corre en local: los modelos de búsqueda y el modelo de lenguaje se
 ejecutan en la computadora, sin enviar datos a servicios externos.
 
+🚀 **[Probar la demo en línea](https://catoxp.github.io/portafolio-datascience-arcade/asistente/)** · se ejecuta por completo en el navegador
+
 🎬 **[Video explicativo del proyecto](assets/video_explicativo_rag.mp4)**
 
 <!-- Cuando grabes el demo, guárdalo en assets/demo.gif y descomenta esta línea:
@@ -87,6 +89,22 @@ una con su artículo esperado verificado a mano contra la ley.
 
 El detalle por pregunta y la explicación de cada experimento están en
 [`evaluacion/resultados.md`](evaluacion/resultados.md).
+
+### Demo en línea
+
+La [demo](https://catoxp.github.io/portafolio-datascience-arcade/asistente/) lleva la etapa de búsqueda al navegador, sin servidor: usa
+`multilingual-e5-small` cuantizado para traer 12 candidatos y el mismo cross-encoder, también
+cuantizado, para reordenarlos. No incluye la redacción con el modelo de lenguaje.
+
+| Versión del navegador | Recall@5 | MRR |
+|---|---|---|
+| Solo embeddings | 73% (16/22) | 0.42 |
+| **Embeddings + re-ranking** | **82% (18/22)** | **0.71** |
+
+El número de candidatos se redujo de 20 a 12 al observar estas mismas 22 preguntas, por lo que la
+mejora frente a la versión local debe confirmarse con preguntas nuevas. El código está en
+[`public/asistente`](https://github.com/CatoXP/portafolio-datascience-arcade/tree/main/public/asistente)
+del portafolio web.
 
 ## Hallazgo: la ley cita delitos sin nombrarlos
 

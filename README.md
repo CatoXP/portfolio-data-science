@@ -17,7 +17,7 @@ LLMs, RAG y modelos pre-entrenados convertidos en herramientas que funcionan.
 
 | Proyecto | Qué resuelve | Resultado | Stack |
 |---|---|---|---|
-| [⚖️ Asistente de Regulación Bancaria (RAG + LLM local)](01-ia-engineering/rag-regulacion-bancaria) | Responde en español preguntas sobre la Ley de Instituciones de Crédito citando el artículo; todo corre en local | **Recall@20 91%** · Recall@5 73% · MRR 0.61 en 22 preguntas | sentence-transformers · ChromaDB · Ollama (Gemma 3) · Gradio |
+| [⚖️ Asistente de Regulación Bancaria (RAG + LLM local)](01-ia-engineering/rag-regulacion-bancaria) | Responde en español preguntas sobre la Ley de Instituciones de Crédito citando el artículo; todo corre en local · **[probar demo](https://catoxp.github.io/portafolio-datascience-arcade/asistente/)** | **Recall@20 91%** · Recall@5 73% · MRR 0.61 en 22 preguntas | sentence-transformers · ChromaDB · Ollama (Gemma 3) · Gradio |
 | [🎬 Traductor de subtítulos en vivo](01-ia-engineering/traductor-subtitulos-live) | OCR + traducción offline inglés → español sobre cualquier video · [slides](01-ia-engineering/traductor-subtitulos-live/slides/traductor_deck.pdf) | ~226 ms por línea · OCR 11x más rápido | RapidOCR · Argos Translate · Tkinter |
 
 ## 02 · Machine Learning
