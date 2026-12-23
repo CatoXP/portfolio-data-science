@@ -39,17 +39,13 @@ SQL, estadística y dashboards para responder preguntas de negocio.
 | [🛒 Hábitos de consumo en retail digital](03-analisis-de-datos/consumo-retail) | SQL, reglas de asociación y dashboard para una tienda en línea | €39.9M analizados · −82% detectado ene→dic | SQL · Python · Power BI | [PDF](03-analisis-de-datos/consumo-retail/slides/retail_deck.pdf) |
 | [🧺 Market Basket Analysis](03-analisis-de-datos/market-basket) | Reglas de asociación implementadas desde cero | 399 reglas · lift máx. 3.6x | Python · pandas · SQLite | [PDF](03-analisis-de-datos/market-basket/slides/market_basket_deck.pdf) |
 | [🚇 Robos en el Metro de la CDMX](03-analisis-de-datos/robos-metro-cdmx) | Datos abiertos de la Fiscalía: cuándo, dónde y pronóstico 2025 | 56% de los robos en la mañana | Python · scikit-learn · Power BI | [PDF](03-analisis-de-datos/robos-metro-cdmx/slides/metro_cdmx_deck.pdf) |
-| [🌍 Esperanza de vida en el mundo](03-analisis-de-datos/esperanza-vida) | Estadística descriptiva de 142 países, 1952–2007 | +17.9 años · brecha de 43 años | pandas · seaborn | [PDF](03-analisis-de-datos/esperanza-vida/slides/esperanza_vida_deck.pdf) |
 
 ## Otros proyectos (repositorios independientes)
 
 | Proyecto | Qué es | Enlaces |
 |---|---|---|
-| 🐄 Detección de patologías bovinas | Detector con YOLOv8 (mAP50 0.85) y dataset propio de 391 imágenes; prototipo de fiebre con datos simulados | [Repo](https://github.com/CatoXP/deteccion-bovinos-cnn) |
+| 🐄 Detección de bovinos | Detector con YOLOv8 (mAP50 0.85) y dataset propio de 391 imágenes; prototipo de fiebre con datos simulados | [Repo](https://github.com/CatoXP/deteccion-bovinos-cnn) |
 | 🌴 Torre del Caribe | Proyecto en equipo (responsable técnico): campaña de turismo con datos para el sur de Quintana Roo, 8.1M registros | [Sitio](https://catoxp.github.io/torre-del-caribe-unrc-2026/) · [Repo](https://github.com/CatoXP/torre-del-caribe-unrc-2026) |
-| 🎓 Deserción escolar | EDA de la deserción escolar en México y la UNRC con SQL | [Repo](https://github.com/CatoXP/desercion-escolar-eda) |
-| 💊 Medicamentos en Iztapalapa | Proyección del consumo de medicamentos y simulación de control de calidad | [Repo](https://github.com/CatoXP/Simulacion-y-Proyeccion-de-Medicamentos-en-Iztapalapa-usando-Ciencia-de-Datos) |
-| 🏥 Sistema de citas médicas | Reserva de citas en línea para el Centro de Salud Rafael Carrillo | [Sitio](https://catoxp.github.io/centro-de-salud-rafael-carrillo-sistema-citas/) · [Repo](https://github.com/CatoXP/centro-de-salud-rafael-carrillo-sistema-citas) |
 
 ## Cómo está organizado
 
@@ -57,8 +53,7 @@ SQL, estadística y dashboards para responder preguntas de negocio.
 portfolio-data-science/
 ├── 01-ia-engineering/       LLMs, RAG y modelos pre-entrenados: código, evaluación y README
 ├── 02-machine-learning/     modelos predictivos: notebook, README y slides/
-├── 03-analisis-de-datos/    SQL, estadística y dashboards: notebook, README y slides/
-└── practicas/               ejercicios de curso, prácticas y apuntes (no son proyectos terminados)
+└── 03-analisis-de-datos/    SQL, estadística y dashboards: notebook, README y slides/
 ```
 
 Cómo trabajo cada proyecto: valido antes de confiar en un número (validación cruzada, sin fuga de datos), documento
