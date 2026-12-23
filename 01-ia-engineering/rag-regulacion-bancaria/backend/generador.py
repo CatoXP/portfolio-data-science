@@ -1,20 +1,20 @@
 """
-generador.py - Modulo de generación del proyecto RAG de regulación bancaria.
+generador.py - Módulo de generación del proyecto RAG de regulación bancaria.
 
 Autor: Brandon Uriel Garcia Sanchez
 Copyright (c) 2026 Brandon Uriel García Sánchez. Todos los derechos reservados.
 Github: https://github.com/CatoXP
 Linkedin: https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/
 
-¿Qué es la generación? Es la "G" de RAG. TOma la pregunta del usuario y los fragmentos de ley
+¿Qué es la generación? Es la "G" de RAG. Toma la pregunta del usuario y los fragmentos de ley
 que encontró el buscador, y le pide a un modelo de lenguaje (LLM) que
-redacte una respuesta basada unicamente en estos fragmentos.
+redacte una respuesta basada únicamente en estos fragmentos.
 
-¿Qué hace este modulo?
-1. Piide el buscador los chunks más relevantes para la pregunta.
-2. Arma el contexto: los chunks con su articulo y sus notas.
-3. Envia instrucciones, contexto y preugnta a un LLM local (OLLAMA).
-4. Devuelve la respuesta junto con las fuentes que se usaros.
+¿Qué hace este módulo?
+1. Pide al buscador los chunks más relevantes para la pregunta.
+2. Arma el contexto: los chunks con su artículo y sus notas.
+3. Envía instrucciones, contexto y pregunta a un LLM local (OLLAMA).
+4. Devuelve la respuesta junto con las fuentes que se usaron.
 
 Requisitos:
     - Haber corrido ingesta.py para que exista la base vectorial.

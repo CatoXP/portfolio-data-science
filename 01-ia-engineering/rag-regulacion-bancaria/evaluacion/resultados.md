@@ -1,6 +1,52 @@
 # Resultados de la evaluación
 
-Evaluación del buscador (la etapa de *retrieval*) con 22 preguntas de prueba
+La evaluación tiene dos etapas: la de diciembre de 2026, con 82 preguntas y el corte de artículos corregido, y la de noviembre, con las
+22 preguntas originales. `preguntas.json` contiene las 82 más 20 preguntas que la ley no responde.
+
+## Diciembre de 2026: demo en línea
+
+`e5-small`, 12 candidatos y re-ranking, 758 fragmentos de 443 artículos vigentes. Se cuenta por artículo.
+
+| Grupo | Preguntas | 1.er lugar | 3 primeros | 5 primeros | MRR |
+|---|---|---|---|---|---|
+| Originales | 22 | 13 | 17 | 17 (77%) | 0.68 |
+| Ajuste | 30 | 16 | 19 | 20 (67%) | 0.58 |
+| **Prueba** | 30 | 19 | 25 | 25 (83%) | 0.72 |
+| Total | 82 | 48 | 61 | 62 (76%) | 0.66 |
+| *Total sin re-ranking* | 82 | 32 | 46 | 58 (71%) | 0.50 |
+
+### Corrección del corte
+
+El patrón anterior solo reconocía "Artículo N.-". Diez artículos van sin guion y su texto se citaba con el número del artículo previo: 48 Bis 2,
+49, 55 Bis 1, 55 Bis 2, 81 Bis, 94 Bis, 96 Bis, 98 Bis, 108 Bis 2 y 109 Bis 3. También quedaban títulos de capítulo pegados al final de
+algunos artículos y se indexaban los derogados. La corrección casi no mueve las métricas (62 aciertos contra 63 de la versión anterior), pero
+sí la exactitud de la cita, que es lo que importa al usar el resultado.
+
+### Ideas que no funcionaron
+
+| Versión | Ajuste (30) | Prueba (30) | MRR en prueba |
+|---|---|---|---|
+| Sin cambios | 20 | **25** | **0.75** |
+| Glosario de consulta + nombre del capítulo en cada fragmento | **22** | 23 | 0.64 |
+
+Aciertos entre los cinco primeros, medidos antes de corregir el corte en la primera fila. El glosario se escribió viendo las fallas de las
+preguntas de ajuste y no se sostuvo con preguntas nuevas.
+
+### Aviso de coincidencia débil
+
+Si el mejor puntaje del cross-encoder es menor que -1.8, la demo avisa que la ley quizá no trata el tema. El corte se eligió con las preguntas
+originales, las de ajuste y diez sin respuesta.
+
+| | Preguntas de prueba | Con aviso |
+|---|---|---|
+| La ley no trata el tema | 10 | 7 |
+| La ley sí responde | 30 | 8 |
+
+---
+
+# Noviembre de 2026: versión local
+
+Corte anterior (799 fragmentos). Evaluación del buscador (la etapa de *retrieval*) con 22 preguntas de prueba
 escritas en lenguaje coloquial. Cada pregunta tiene uno o más artículos
 esperados, verificados a mano contra el texto de la ley con `verificar.py`.
 

@@ -1,24 +1,25 @@
 """
-ingesta.py - Modulo de ingesta del proyecto RAG de regulación bancaria.
+ingesta.py - Módulo de ingesta del proyecto RAG de regulación bancaria.
 
 Autor: Brandon Uriel Garcia Sanchez
 Copyright (c) 2026 Brandon Uriel García Sánchez. Todos los derechos reservados.
 Github: https://github.com/CatoXP
 Linkedin: https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/
 
-¿Qué es la ingesta? 
-Es la primera parte de la etapa de un sistema RAG (Retrieval-Augmented Generation).
-Consiste en tomar los documentos fuente (leyes en PDF ) y dejarlos listos para que 
+¿Qué es la ingesta?
+Es la primera etapa de un sistema RAG (Retrieval-Augmented Generation).
+Consiste en tomar los documentos fuente (leyes en PDF) y dejarlos listos para que
 el sistema pueda buscar en ellos.
 
-¿Qué hace este modulo?
-1. Extrae el texto de cada pagina del PDF.
+¿Qué hace este módulo?
+1. Extrae el texto de cada página del PDF.
 2. Limpia el texto: quita encabezados de página y notas de reforma.
-3. Elimina los articulos transitorios, que no son contenido consultable.
-4. parte el texto en articulos, guardando el numero de cada uno.
-5. Divide los articulos largos en chunks que quepan en el modelo de embeddings.
+3. Elimina los artículos transitorios, que no son contenido consultable.
+4. Parte el texto en artículos, guardando el número de cada uno, y descarta los
+   derogados.
+5. Divide los artículos largos en chunks que quepan en el modelo de embeddings.
 
-Fuentes de datos: 
+Fuentes de datos:
     Ley de Instituciones de Crédito, texto vigente publicado por la
     Cámara de Diputados (documento público). https://www.diputados.gob.mx/LeyesBiblio/ref/lic.htm
 
@@ -27,8 +28,8 @@ Fuentes de datos:
 import chromadb
 from sentence_transformers import SentenceTransformer
 from pathlib import Path
-import pymupdf 
-import re 
+import pymupdf
+import re
 
 
 # ------------------------------------------------
@@ -36,7 +37,7 @@ import re
 # ------------------------------------------------
 
 # Carpeta donde viven los PDFs. Se calcula a partir de la ubicación de este
-# archivo para que el proyecto funcone en cualquier computadora
+# archivo para que el proyecto funcione en cualquier computadora.
 DATOS = Path(__file__).resolve().parent.parent / "datos"
 
 # Tamaño máximo de un chunk, en caracteres. El modelo de embeddings solo
@@ -48,28 +49,42 @@ MAX_CARACTERES = 1500
 BASE_VECTORIAL = DATOS.parent / "base_vectorial"
 
 # Modelo pre-entrenado que convierte texto en embeddings. Es multilingüe
-# ( entiende español ) y ligero, asi corre bien en CPU
-
+# (entiende español) y ligero, así corre bien en CPU.
 MODELO_EMBEDDINGS = "intfloat/multilingual-e5-base"
 
-# Nombre de la colección (el equivalentea una tabla) dentro de ChromaDB.
-COLECCION = "regulacion_bancaria_e5_base"
+# Nombre de la colección (el equivalente a una tabla) dentro de ChromaDB.
+# Cambia de nombre cuando cambia la forma de partir o de armar el texto, para
+# no mezclar vectores de versiones distintas.
+COLECCION = "regulacion_bancaria_e5_base_v2"
 
 # ---------------------------------------------------------------------------
 # Patrones de texto (expresiones regulares)
 # --------------------------------------------------------------------------
 
-# Ultima linea del encabezado de cada pagina, por ejemplo: "6 de 321".
+# Última línea del encabezado de cada página, por ejemplo: "6 de 321".
 FIN_ENCABEZADO = re.compile(r"\d+ de \d+\s*\n")
 
 # Notas de reforma, por ejemplo: "Articulo adicionado DOF 01-02-2008"
 NOTA_REFORMA = re.compile(r"^[^\n]*DOF \d{2}-\d{2}-\d{4}[^\n]*\n", re.MULTILINE)
 
-# Inicio de un articulo, por ejemplo "Articulo 7 Bis 3.-".
-#  El grupo entre parentesis captura el numero ("7 Bis 3").                     
-PATRON_ARTICULO = re.compile(r"^[ \t]*Artículo ([^\n]{1,25}?)\.-", re.MULTILINE)
+# Inicio de un articulo. La ley usa dos formas: "Artículo 7 Bis 3.-" y, en diez
+# artículos, "Artículo 49. " sin guion. El grupo captura el numero ("7 Bis 3").
+PATRON_ARTICULO = re.compile(
+    r"^[ \t]*Artículo (\d+o?(?:\.(?= Bis))?(?: ?-?[A-Z](?![a-zé]))?"
+    r"(?: (?:[Bb]is|Ter|Qu[aá]ter|Quintus|Sextus|Séptimus))?(?: \d+)?)(?:\.-|\.(?= [A-Z]))",
+    re.MULTILINE,
+)
 
-# Titulo de la seleccion de transitorio: una linea que solo dice "Transitorios".
+# Títulos, capítulos, secciones y apartados: van en su propia línea y su nombre
+# en las siguientes. No son contenido de ningún artículo.
+PATRON_DIVISION = re.compile(
+    r"^[ \t]*(T[IÍ]TULO|CAP[IÍ]TULO|Cap[ií]tulo|SECCI[OÓ]N|APARTADO|Apartado)[ \t]+"
+    r"(?:[IVX]+(?: Bis)?|[A-D]|Único|PRIMER[OA]|SEGUND[OA]|TERCER[OA]|CUART[OA]|QUINT[OA]|SEXT[OA]|S[EÉ]PTIMO|OCTAVO)"
+    r"[ \t]*\n(?:[ \t]*\n)*((?:[ \t]*[^\s][^\n]*\n)*)",
+    re.MULTILINE,
+)
+
+# Titulo de la seccion de transitorios: una linea que solo dice "Transitorios".
 INICIO_TRANSITORIOS = re.compile(r"^\s*TRANSITORIOS?\s*$", re.MULTILINE | re.IGNORECASE)
 
 
@@ -166,8 +181,10 @@ def partir_en_articulos(texto):
     """
     Divide el texto de la ley en artículos.
 
-    Cada artículo va desde su encabezado ("Artículo N.-") hasta donde
-    empieza el siguiente. Se conserva el número para poder citarlo.
+    Cada artículo va desde su encabezado ("Artículo N.-") hasta donde empieza el
+    siguiente. Se conserva el número para poder citarlo. Los nombres de título,
+    capítulo, sección y apartado se quitan: van entre dos artículos y, si se
+    dejan, quedan pegados al final del anterior.
 
     Parámetros:
         texto: texto completo de la ley, limpio y sin transitorios.
@@ -177,15 +194,12 @@ def partir_en_articulos(texto):
             "articulo": número del artículo, por ejemplo "7 Bis 3".
             "texto": contenido completo del artículo.
     """
+    # Se borra cada división pero se conserva el largo, para no mover posiciones.
+    texto = PATRON_DIVISION.sub(lambda d: "\n" * len(d.group(0)), texto)
 
     marcas = list(PATRON_ARTICULO.finditer(texto))
     articulos = []
     for i, marca in enumerate(marcas):
-        # Red de seguridad: se descarta lo que no empiece con un dígito
-        # (transitorios como "Único" o "Primero").
-        if not marca.group(1)[0].isdigit():
-            continue
-
         # El articulo termina donde empieza el siguiente; el ultimo
         # llega hasta el final del texto
         fin = marcas[i + 1].start() if i + 1 < len(marcas) else len(texto)
@@ -194,10 +208,6 @@ def partir_en_articulos(texto):
             "texto": texto[marca.start():fin].strip(),
         })
     return articulos
-
-
-
-
 
 
 def partir_en_chunks(articulos):
@@ -271,6 +281,12 @@ def enriquecer(chunks):
     return chunks
 
 
+def quitar_derogados(chunks):
+    """Descarta los artículos que solo dicen "Se deroga": no tienen contenido."""
+    derogado = re.compile(r"^Artículo [^\n]{1,20}?\.-? ?(?:Se deroga|Derogado)")
+    return [c for c in chunks if not derogado.search(c["texto"])]
+
+
 def indexar(chunks, fuente):
     """
     Convierte los chunks en embeddings y los guarda en la base vectorial.
@@ -326,7 +342,7 @@ if __name__ == "__main__":
         texto = quitar_transitorios(texto)
         articulos = partir_en_articulos(texto)
         chunks = partir_en_chunks(articulos)
-        chunks = enriquecer(chunks)
+        chunks = enriquecer(quitar_derogados(chunks))
         con_notas = [c["id"] for c in chunks if c["notas"]]
 
         print("Archivo:", pdf.name)

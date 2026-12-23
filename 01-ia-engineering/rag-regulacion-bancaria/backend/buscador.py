@@ -1,21 +1,21 @@
 """
-buscador.py - Modulo de busqueda del proecto RAG de regulació
+buscador.py - Módulo de búsqueda del proyecto RAG de regulación bancaria.
+
 Autor: Brandon Uriel Garcia Sanchez
 Copyright (c) 2026 Brandon Uriel García Sánchez. Todos los derechos reservados.
 Github: https://github.com/CatoXP
 Linkedin: https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/
 
-¿Que es la busqueda (retrieval)?
+¿Qué es la búsqueda (retrieval)?
 Es la "R" de RAG. Dada una pregunta en lenguaje natural, encuentra los fragmentos de la ley que
 más se parecen en significado, aunque no compartan las mismas palabras.
 
-¿Que hace este modulo?
-1. Convierte la pregunta en un embedding con el mismo modelo que se usó para la ingesta
+¿Qué hace este módulo?
+1. Convierte la pregunta en un embedding con el mismo modelo que se usó para la ingesta.
 2. Consulta la base vectorial para traer los chunks más parecidos.
-3. Devuelve esos chunks con su articulo, su fuente y su similitud
+3. Devuelve esos chunks con su artículo, su fuente y su similitud.
 
-El unico requisito para ejecutar este .py es ejecutar antes la ingesta.py para que exista nuestra
-base de datos vectorial. :)
+Requisito: haber corrido antes ingesta.py para que exista la base vectorial.
 """
 import chromadb
 from sentence_transformers import CrossEncoder, SentenceTransformer

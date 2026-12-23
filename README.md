@@ -17,7 +17,7 @@ LLMs, RAG y modelos pre-entrenados convertidos en herramientas que funcionan.
 
 | Proyecto | Qué resuelve | Resultado | Stack |
 |---|---|---|---|
-| [⚖️ Asistente de Regulación Bancaria (RAG + LLM local)](01-ia-engineering/rag-regulacion-bancaria) | Responde en español preguntas sobre la Ley de Instituciones de Crédito citando el artículo; todo corre en local · **[probar demo](https://catoxp.github.io/portafolio-datascience-arcade/asistente/)** | **Recall@20 91%** · Recall@5 73% · MRR 0.61 en 22 preguntas | sentence-transformers · ChromaDB · Ollama (Gemma 3) · Gradio |
+| [⚖️ Asistente de Regulación Bancaria (RAG + LLM local)](01-ia-engineering/rag-regulacion-bancaria) | Responde en español preguntas sobre la Ley de Instituciones de Crédito citando el artículo; todo corre en local · **[probar demo](https://catoxp.github.io/portafolio-datascience-arcade/asistente/)** · [slides](01-ia-engineering/rag-regulacion-bancaria/slides/rag_deck.pdf) | **76%** con el artículo correcto entre los 5 primeros (62 de 82 preguntas) | sentence-transformers · ChromaDB · Ollama (Gemma 3) · Gradio |
 | [🎬 Traductor de subtítulos en vivo](01-ia-engineering/traductor-subtitulos-live) | OCR + traducción offline inglés → español sobre cualquier video · [slides](01-ia-engineering/traductor-subtitulos-live/slides/traductor_deck.pdf) | ~226 ms por línea · OCR 11x más rápido | RapidOCR · Argos Translate · Tkinter |
 
 ## 02 · Machine Learning
@@ -26,9 +26,9 @@ Modelos predictivos validados sin fuga de datos, con foco en riesgo de crédito.
 
 | Proyecto | Qué resuelve | Resultado | Stack | Slides |
 |---|---|---|---|---|
-| [💳 Credit Scoring Prediction](02-machine-learning/credit-scoring-predicting) | Riesgo de impago a 2 años (Kaggle · Give Me Some Credit), con explicabilidad SHAP | **AUC 0.861** · detecta 75 de cada 100 morosos | Python · scikit-learn · SHAP | [PDF](02-machine-learning/credit-scoring-predicting/slides/credit_scoring_deck.pdf) |
+| [💳 Credit Scoring Prediction](02-machine-learning/credit-scoring-predicting) | Riesgo de impago a 2 años (Kaggle · Give Me Some Credit), con explicabilidad SHAP | **AUC 0.870** en prueba · 345 rechazos de buenos clientes menos con la misma detección | LightGBM · scikit-learn · SHAP | [PDF](02-machine-learning/credit-scoring-predicting/slides/credit_scoring_deck.pdf) |
 | [🏆 Home Credit Default Risk — GCI World 2026](02-machine-learning/home-credit-default-risk-gci-utokyo) | Competencia de ML del Matsuo-Iwasawa Lab, UTokyo | AUC **0.774** en el leaderboard público | LightGBM · XGBoost · CatBoost | [PDF](02-machine-learning/home-credit-default-risk-gci-utokyo/slides/home_credit_deck.pdf) |
-| [🌽 Precio de la tortilla en México](02-machine-learning/prediccion-precio-tortilla) | EDA y predicción con 294k registros del SNIIM | **R² 0.962** · error medio $0.65/kg | pandas · scikit-learn · Plotly | [PDF](02-machine-learning/prediccion-precio-tortilla/slides/tortillas_deck.pdf) |
+| [🌽 Precio de la tortilla en México](02-machine-learning/prediccion-precio-tortilla) | Dieciocho años de precios (294k registros del SNIIM) y pronóstico | Evaluado contra el futuro, el **último precio conocido le gana al modelo**: error de $0.24/kg a tres meses | pandas · scikit-learn · LightGBM | [PDF](02-machine-learning/prediccion-precio-tortilla/slides/tortillas_deck.pdf) |
 
 ## 03 · Análisis de datos
 
@@ -44,8 +44,8 @@ SQL, estadística y dashboards para responder preguntas de negocio.
 
 | Proyecto | Qué es | Enlaces |
 |---|---|---|
-| 🐄 Detección de bovinos | Detector con YOLOv8 (mAP50 0.85) y dataset propio de 391 imágenes; prototipo de fiebre con datos simulados | [Repo](https://github.com/CatoXP/deteccion-bovinos-cnn) |
-| 🌴 Torre del Caribe | Proyecto en equipo (responsable técnico): campaña de turismo con datos para el sur de Quintana Roo, 8.1M registros | [Sitio](https://catoxp.github.io/torre-del-caribe-unrc-2026/) · [Repo](https://github.com/CatoXP/torre-del-caribe-unrc-2026) |
+| 🐄 Detección de bovinos | Detector con YOLOv8 y dataset propio de 391 imágenes con etiquetas auditadas: **mAP50 0.91** en prueba | [Slides](https://catoxp.github.io/portafolio-datascience-arcade/presentaciones/bovinos/) · [Repo](https://github.com/CatoXP/deteccion-bovinos-cnn) |
+| 🌴 Torre del Caribe | Proyecto en equipo (responsable técnico): campaña de turismo con datos para el sur de Quintana Roo; **86% de acierto** en 156 casos de prueba | [Slides](https://catoxp.github.io/portafolio-datascience-arcade/presentaciones/torre-del-caribe/) · [Sitio](https://catoxp.github.io/torre-del-caribe-unrc-2026/) · [Repo](https://github.com/CatoXP/torre-del-caribe-unrc-2026) |
 
 ## Cómo está organizado
 
