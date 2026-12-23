@@ -8,7 +8,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Brandon_Uriel_García_Sánchez-ff2e3a?style=flat-square&logo=linkedin&logoColor=0a0a0b)](https://www.linkedin.com/in/brandon-uriel-garcia-sanchez-9ab77b320/)
 [![Arcade](https://img.shields.io/badge/Portafolio_web-arcade-f2ede3?style=flat-square&logo=githubpages&logoColor=0a0a0b)](https://catoxp.github.io/portafolio-datascience-arcade/)
 
-Científico de datos con enfoque en **ML & AI Engineering** · becario de Desarrollo y Automatización en HSBC GSC · Lic. en Ciencias de Datos para Negocios (UNRC).
+Estudiante de Ciencias de Datos para Negocios (UNRC) y becario de Desarrollo y Automatización en HSBC GSC. Me enfoco en **machine learning e IA**: aprendo construyendo.
 Cada proyecto tiene su carpeta con código o notebook, README propio y, en la mayoría, una **presentación** con la misma identidad visual.
 
 ## 01 · IA Engineering
@@ -45,7 +45,7 @@ SQL, estadística y dashboards para responder preguntas de negocio.
 
 | Proyecto | Qué es | Enlaces |
 |---|---|---|
-| 🐄 Detección de patologías bovinas | Dataset propio de 391 imágenes, YOLOv8 + termografía infrarroja | [Repo](https://github.com/CatoXP/deteccion-bovinos-cnn) |
+| 🐄 Detección de patologías bovinas | Detector con YOLOv8 (mAP50 0.85) y dataset propio de 391 imágenes; prototipo de fiebre con datos simulados | [Repo](https://github.com/CatoXP/deteccion-bovinos-cnn) |
 | 🌴 Torre del Caribe | Proyecto en equipo (responsable técnico): campaña de turismo con datos para el sur de Quintana Roo, 8.1M registros | [Sitio](https://catoxp.github.io/torre-del-caribe-unrc-2026/) · [Repo](https://github.com/CatoXP/torre-del-caribe-unrc-2026) |
 | 🎓 Deserción escolar | EDA de la deserción escolar en México y la UNRC con SQL | [Repo](https://github.com/CatoXP/desercion-escolar-eda) |
 | 💊 Medicamentos en Iztapalapa | Proyección del consumo de medicamentos y simulación de control de calidad | [Repo](https://github.com/CatoXP/Simulacion-y-Proyeccion-de-Medicamentos-en-Iztapalapa-usando-Ciencia-de-Datos) |
